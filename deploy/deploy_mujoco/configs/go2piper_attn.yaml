@@ -1,0 +1,44 @@
+leg_policy_path: "{LEGGED_GYM_ROOT_DIR}/deploy/policy/attn/leg_policy.pt"
+arm_policy_path: "{LEGGED_GYM_ROOT_DIR}/deploy/policy/attn/arm_policy.pt"
+
+xml_path: "{LEGGED_GYM_ROOT_DIR}/resources/robots/go2piper/go2piper.xml"
+
+# Total simulation time
+simulation_duration: 600.0
+# Simulation time step
+simulation_dt: 0.005
+# Controller update frequency (meets the requirement of simulation_dt * controll_decimation=0.02; 50Hz)
+control_decimation: 4
+
+kps: [50.0, 50.0, 50.0, 
+      50.0, 50.0, 50.0, 
+      50.0, 50.0, 50.0, 
+      50.0, 50.0, 50.0,
+
+      80.0, 80.0, 80.0,
+      20.00, 80.0, 20.00] 
+
+action_scale: [0.25,0.25,0.25,
+               0.25,0.25,0.25,
+               0.25,0.25,0.25,
+               0.25,0.25,0.25,
+               0.5,0.5,0.5,
+               0.5,0.5,0.5]
+
+kds: [1.2, 1.2, 1.2, 
+      1.2, 1.2, 1.2, 
+      1.2, 1.2, 1.2, 
+      1.2, 1.2, 1.2,
+      3.0, 3.0, 3.0, 1.0 , 3.0, 1.0] 
+
+default_angles: [0.1,  0.8,  -1.5,  -0.1, 0.8, -1.5, 
+                 0.1,  1.0,  -1.5,  -0.1, 1.0, -1.5,
+                 0.0,  0.0,  -0.0,  0.0, -0.0, 0.0] 
+
+num_leg_actions: 12
+num_arm_actions: 6 
+num_leg_obs: 238
+num_arm_obs: 214
+num_hist: 10 
+num_env: 1
+
