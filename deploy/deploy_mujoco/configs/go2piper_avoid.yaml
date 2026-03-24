@@ -1,5 +1,5 @@
-leg_policy_path: "{LEGGED_GYM_ROOT_DIR}/deploy/policy/avoid/leg_policy.pt"
-arm_policy_path: "{LEGGED_GYM_ROOT_DIR}/deploy/policy/avoid/arm_policy.pt"
+leg_policy_path: "{LEGGED_GYM_ROOT_DIR}/deploy/policy/avoid/leg_policy_avoid.pt"
+arm_policy_path: "{LEGGED_GYM_ROOT_DIR}/deploy/policy/avoid/arm_policy_avoid.pt"
 
 xml_path: "{LEGGED_GYM_ROOT_DIR}/resources/robots/go2piper/go2piper_obstacles.xml"
 
@@ -10,13 +10,13 @@ simulation_dt: 0.005
 # Controller update frequency (meets the requirement of simulation_dt * controll_decimation=0.02; 50Hz)
 control_decimation: 4
 
-kps: [50.0, 50.0, 50.0, 
-      50.0, 50.0, 50.0, 
-      50.0, 50.0, 50.0, 
-      50.0, 50.0, 50.0,
+kps: [30.0, 30.0, 30.0, 
+      30.0, 30.0, 30.0, 
+      30.0, 30.0, 30.0, 
+      30.0, 30.0, 30.0, 
 
-      80.0, 80.0, 80.0,
-      20.00, 80.0, 20.00] 
+      40.0, 50.0, 50.0,
+      20.00, 20.0, 20.00] 
 
 action_scale: [0.25,0.25,0.25,
                0.25,0.25,0.25,
@@ -25,11 +25,11 @@ action_scale: [0.25,0.25,0.25,
                0.5,0.5,0.5,
                0.5,0.5,0.5]
 
-kds: [1.2, 1.2, 1.2, 
-      1.2, 1.2, 1.2, 
-      1.2, 1.2, 1.2, 
-      1.2, 1.2, 1.2,
-      3.0, 3.0, 3.0, 1.0 , 3.0, 1.0] 
+kds: [0.6, 0.6, 0.6, 
+      0.6, 0.6, 0.6, 
+      0.6, 0.6, 0.6, 
+      0.6, 0.6, 0.6,
+      1.0, 1.0, 1.0, 1.0, 1.0, 1.0] 
 
 default_angles: [0.1,  0.8,  -1.5,  -0.1, 0.8, -1.5, 
                  0.1,  1.0,  -1.5,  -0.1, 1.0, -1.5,

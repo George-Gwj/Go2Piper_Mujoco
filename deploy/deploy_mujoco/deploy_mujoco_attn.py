@@ -366,7 +366,11 @@ if __name__ == "__main__":
     # 初始化轨迹插值器
     control_dt = simulation_dt * control_decimation
     # 速度设定为 0.5 m/s (这与你 UniformPoseCommand 中采样的 target_speed 0.3~0.8m/s 是对齐的)
-    pose_interpolator = CommandInterpolator(dt=control_dt, target_speed=0.5)
+    pose_interpolator = CommandInterpolator(dt=control_dt, target_speed=0.3)
+
+
+    fake_ee_obs = torch.tensor([ 0.1, -0.0101, -0.0519,  0.3890, -0.0107,  1.4486,  0.1216,  1.4949,
+        -0.0216])
 
     with mujoco.viewer.launch_passive(m, d) as viewer:
         # Close the viewer automatically after simulation_duration wall-seconds.
@@ -421,7 +425,9 @@ if __name__ == "__main__":
                 leg_obs[:,27:39] = leg_action # action
                 leg_obs[:,39:42] = gravity_orientation # gravity_orientation 
                 leg_obs[:,42:51] = obs_pos_commands      # pos_commands
-                leg_obs[:,51:238] = height_scans                     # height scan
+                # leg_obs[:,42:51] = fake_ee_obs      # pos_commands (测试用死数据，看看网络能不能学会根据这个固定的假命令输出合理的动作)
+                # print("obs_pos_commands", obs_pos_commands)
+                # leg_obs[:,51:238] = height_scans                     # height scan
 
                 # arm obs 
 
@@ -436,7 +442,8 @@ if __name__ == "__main__":
                 arm_obs[:,6:12] = dqj[12:18] * 0.05
                 arm_obs[:,12:18] = arm_action
                 arm_obs[:,18:27] = obs_pos_commands       # pos_commands
-                arm_obs[:,27:214] = height_scans            # height scan
+                # arm_obs[:,18:27] = fake_ee_obs       # pos_commands (测试用死数据，看看网络能不能学会根据这个固定的假命令输出合理的动作)
+                # arm_obs[:,27:214] = height_scans            # height scan
 
                 # leg_obs_hist = (torch.cat((leg_obs, leg_obs_hist),dim=1))[:, :num_hist*num_leg_obs]
                 # arm_obs_hist = (torch.cat((arm_obs, arm_obs_hist),dim=1))[:, :num_hist*num_arm_obs]
