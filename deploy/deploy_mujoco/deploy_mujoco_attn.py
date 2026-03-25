@@ -416,6 +416,8 @@ if __name__ == "__main__":
                 )
                 obs_pos_commands = get_ee_command_obs(ee_pos, ee_quat, interp_pos, interp_quat)
 
+            
+
                 # leg obs 
                 leg_obs[:,0:3] = omega * 0.25 # ang vel 
                 leg_obs[:,3:15] = qj[:12] # joint pos
